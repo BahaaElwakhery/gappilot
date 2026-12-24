@@ -40,28 +40,59 @@ async function handler(request: NextRequest, context: Context) {
 
   const contentLength = request.headers.get("content-length");
 
-  if (
-    contentLength &&
-    (!/^\d+$/.test(contentLength) ||
-      Number(contentLength) > MAX_BODY_BYTES)
-  ) {
-    return NextResponse.json(
-      { message: "Request body too large." },
-      { status: 413 }
-    );
-  }
-
-  if (
-    request.method !== "GET" &&
-    request.method !== "HEAD"
-  ) {
-    const body = await request.arrayBuffer();
-
-    if (body.byteLength > MAX_BODY_BYTES) {
+  if (contentLength !== null) {
+    if (
+      !/^\d+$/.test(contentLength) ||
+      !Number.isSafeInteger(Number(contentLength)) ||
+      Number(contentLength) > MAX_BODY_BYTES
+    ) {
       return NextResponse.json(
         { message: "Request body too large." },
         { status: 413 }
       );
+    }
+  }
+
+  let requestBody: Uint8Array<ArrayBuffer> | undefined;
+
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    const reader = request.body?.getReader();
+
+    if (reader) {
+      const chunks: Uint8Array[] = [];
+      let total = 0;
+
+      try {
+        while (true) {
+          const { done, value } = await reader.read();
+
+          if (done) break;
+
+          total += value.byteLength;
+
+          if (total > MAX_BODY_BYTES) {
+            await reader.cancel();
+
+            return NextResponse.json(
+              { message: "Request body too large." },
+              { status: 413 }
+            );
+          }
+
+          chunks.push(value);
+        }
+      } finally {
+        reader.releaseLock();
+      }
+
+      requestBody = new Uint8Array(total);
+
+      let offset = 0;
+
+      for (const chunk of chunks) {
+        requestBody.set(chunk, offset);
+        offset += chunk.byteLength;
+      }
     }
   }
 
@@ -114,7 +145,7 @@ async function handler(request: NextRequest, context: Context) {
   const body =
     request.method === "GET" || request.method === "HEAD"
       ? undefined
-      : await request.arrayBuffer();
+      : requestBody;
 
   try {
     const response = await fetch(target, {
