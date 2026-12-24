@@ -1,0 +1,62 @@
+# Project-local runtimes
+.runtime/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Dependencies
+**/node_modules/
+**/vendor/
+
+# Build artefacts
+**/.next/
+**/out/
+**/dist/
+**/build/
+
+# Logs
+*.log
+**/storage/logs/
+
+# Local databases
+*.sqlite
+*.sqlite-*
+*.sqlite-journal
+
+# Operating system and editor files
+.DS_Store
+.idea/
+.vscode/
+
+# Local recovery and deployment artefacts
+.repair-backup-*/
+.deployment-backup-*/
+**/.repair-backup-*/
+**/.deployment-backup-*/
+*.bak
+*.backup
+
+# Assistant-specific local instructions
+AGENTS.md
+CLAUDE.md
+**/AGENTS.md
+**/CLAUDE.md
+
+# Local secrets and credentials
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+credentials.json
+secrets.json
+
+# Local test artefacts
+**/.phpunit.result.cache
+**/coverage/
+**/test-results/
