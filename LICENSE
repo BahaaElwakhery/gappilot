@@ -1,91 +1,73 @@
-GapPilot Non-Commercial Source Licence
-Version 1.0 — 24 December 2026
+# PolyForm Noncommercial License 1.0.0
 
-Copyright (c) 2026 Bahaa Elwakhery.
-All rights reserved except as expressly granted below.
+<https://polyformproject.org/licenses/noncommercial/1.0.0>
 
-1. DEFINITIONS
+## Acceptance
 
-"Software" means the GapPilot source code, documentation and
-other materials distributed by the copyright holder under this
-licence, excluding separately licensed third-party components.
+In order to get any license under these terms, you must agree to them as both strict obligations and conditions to all your licenses.
 
-"Non-Commercial Use" means use solely for personal learning,
-education, academic research or experimentation, without
-commercial advantage, monetary compensation or business benefit.
+## Copyright License
 
-"Commercial Use" includes use in connection with any business,
-professional service, revenue-generating activity, commercial
-product or hosted service, whether paid or unpaid.
+The licensor grants you a copyright license for the software to do everything you might do with the software that would otherwise infringe the licensor's copyright in it for any permitted purpose.  However, you may only distribute the software according to [Distribution License](#distribution-license) and make changes or new works based on the software according to [Changes and New Works License](#changes-and-new-works-license).
 
-2. PERMITTED USE
+## Distribution License
 
-Subject to this licence, the copyright holder grants you a
-non-exclusive, worldwide, royalty-free licence to:
+The licensor grants you an additional copyright license to distribute copies of the software.  Your license to distribute covers distributing the software with changes and new works permitted by [Changes and New Works License](#changes-and-new-works-license).
 
-(a) Download and inspect the Software.
-(b) Install and run the Software for Non-Commercial Use.
-(c) Modify the Software for your own Non-Commercial Use.
-(d) Create reasonable backup copies for permitted use.
+## Notices
 
-3. RESTRICTIONS
+You must ensure that anyone who gets a copy of any part of the software from you also gets a copy of these terms or the URL for them above, as well as copies of any plain-text lines beginning with `Required Notice:` that the licensor provided with the software.  For example:
 
-Without prior written permission from the copyright holder,
-you must not:
+> Required Notice: Copyright Yoyodyne, Inc. (http://example.com)
 
-(a) Use the Software for Commercial Use.
-(b) Sell, rent, sublicense or commercially exploit the Software.
-(c) Offer the Software as a hosted or managed service.
-(d) Incorporate the Software into commercial products or services.
-(e) Redistribute the Software or modified versions to third parties.
-(f) Remove or alter copyright, attribution or licence notices.
-(g) Represent yourself as the owner of GapPilot.
+## Changes and New Works License
 
-4. OWNERSHIP
+The licensor grants you an additional copyright license to make changes and new works based on the software for any permitted purpose.
 
-The Software remains the intellectual property of its
-respective copyright holder.
+## Patent License
 
-This licence grants limited permissions only. No ownership
-rights are transferred.
+The licensor grants you a patent license for the software that covers patent claims the licensor can license, or becomes able to license, that you would infringe by using the software.
 
-5. THIRD-PARTY COMPONENTS
+## Noncommercial Purposes
 
-Third-party dependencies remain governed by their respective
-licences. This licence does not override those licences.
+Any noncommercial purpose is a permitted purpose.
 
-6. TERMINATION
+## Personal Uses
 
-Your rights under this licence terminate automatically if
-you violate its terms.
+Personal use for research, experiment, and testing for the benefit of public knowledge, personal study, private entertainment, hobby projects, amateur pursuits, or religious observance, without any anticipated commercial application, is use for a permitted purpose.
 
-Upon termination, you must cease use and delete copies of
-the Software, except where retention is required by law.
+## Noncommercial Organizations
 
-7. NO WARRANTY
+Use by any charitable organization, educational institution, public research organization, public safety or health organization, environmental protection organization, or government institution is use for a permitted purpose regardless of the source of funding or obligations resulting from the funding.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
-KIND, EXPRESS OR IMPLIED, INCLUDING WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
-NON-INFRINGEMENT.
+## Fair Use
 
-8. LIMITATION OF LIABILITY
+You may have "fair use" rights for the software under the law. These terms do not limit them.
 
-TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE
-COPYRIGHT HOLDER SHALL NOT BE LIABLE FOR DAMAGES ARISING
-FROM THE USE OR INABILITY TO USE THE SOFTWARE.
+## No Other Rights
 
-9. COMMERCIAL LICENSING
+These terms do not allow you to sublicense or transfer any of your licenses to anyone else, or prevent the licensor from granting licenses to anyone else.  These terms do not imply any other licenses.
 
-Commercial permissions may be granted separately in writing
-by the copyright holder.
+## Patent Defense
 
-No commercial permission is implied by public availability
-of the source code.
+If you make any written claim that the software infringes or contributes to infringement of any patent, your patent license for the software granted under these terms ends immediately. If your company makes such a claim, your patent license ends immediately for work on behalf of your company.
 
-10. ENTIRE LICENCE
+## Violations
 
-This document constitutes the permissions granted for the
-Software under this licence.
+The first time you are notified in writing that you have violated any of these terms, or done anything with the software not covered by your licenses, your licenses can nonetheless continue if you come into full compliance with these terms, and take practical steps to correct past violations, within 32 days of receiving notice.  Otherwise, all your licenses end immediately.
 
-Any rights not expressly granted remain reserved.
+## No Liability
+
+***As far as the law allows, the software comes as is, without any warranty or condition, and the licensor will not be liable to you for any damages arising out of these terms or the use or nature of the software, under any kind of legal claim.***
+
+## Definitions
+
+The **licensor** is the individual or entity offering these terms, and the **software** is the software the licensor makes available under these terms.
+
+**You** refers to the individual or entity agreeing to these terms.
+
+**Your company** is any legal entity, sole proprietorship, or other kind of organization that you work for, plus all organizations that have control over, are under the control of, or are under common control with that organization.  **Control** means ownership of substantially all the assets of an entity, or the power to direct its management and policies by vote, contract, or otherwise.  Control can be direct or indirect.
+
+**Your licenses** are all the licenses granted to you for the software under these terms.
+
+**Use** means anything you do with the software requiring one of your licenses.

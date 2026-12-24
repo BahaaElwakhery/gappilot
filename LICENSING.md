@@ -4,33 +4,34 @@ Copyright © 2026 Bahaa Elwakhery.
 
 GapPilot is independently owned and maintained by Bahaa Elwakhery.
 
-## Licensing model
+## Licence
 
-GapPilot is source-available under the
-[GapPilot Non-Commercial Source Licence](LICENSE).
+GapPilot is licensed under the
+[PolyForm Noncommercial License 1.0.0](LICENSE).
 
-The licence permits personal learning, educational use,
-non-commercial research and private experimentation.
+The licence permits qualifying non-commercial use, including
+personal learning, education, research, modification and
+non-commercial redistribution, subject to its conditions.
 
-Users may download, install and modify GapPilot for these
-purposes, subject to the licence conditions.
+Commercial use requires separate written permission from
+the copyright holder.
 
-## Commercial restrictions
+## Commercial licensing
 
-Commercial use requires prior written authorisation.
+Commercial permissions are not granted by the PolyForm
+Noncommercial License.
 
-Restricted activities include:
+Businesses wishing to use GapPilot commercially, incorporate
+it into products or provide hosted services must obtain
+separate authorisation.
 
-- Using GapPilot in a business or professional service.
-- Selling or sublicensing the software.
-- Offering GapPilot as a hosted SaaS.
-- Incorporating GapPilot into commercial software.
-- Redistributing original or modified versions.
+## Source availability
 
-## Open-source classification
+GapPilot is source-available software.
 
-GapPilot is source-available, not OSI-approved open source.
+It is not licensed under an OSI-approved open-source licence.
 
-## Third-party dependencies
+## Third-party components
 
-Third-party components retain their respective licences.
+Third-party dependencies remain governed by their respective
+licences.

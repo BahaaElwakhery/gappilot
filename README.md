@@ -43,13 +43,12 @@ See [Installation Guide](docs/installation.md).
 ## Licensing
 
 GapPilot is source-available under the
-[GapPilot Non-Commercial Source Licence](LICENSE).
+[PolyForm Noncommercial License 1.0.0](LICENSE).
 
-Personal, educational and non-commercial research use is
-permitted under the licence terms.
+Qualifying non-commercial use, modification and redistribution
+are permitted under the official licence terms.
 
-Commercial use, commercial hosting and redistribution require
-prior written authorisation from the copyright holder.
+Commercial use requires separate written authorisation.
 
 GapPilot is not OSI-approved open-source software.
 
