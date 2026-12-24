@@ -21,6 +21,9 @@ export interface Scan {
   id: string;
   status: "queued" | "processing" | "completed" | "failed";
   requested_url: string;
+  project_id: string;
+  project_name: string;
+  created_at?: string;
 }
 
 export interface ApiData<T> {

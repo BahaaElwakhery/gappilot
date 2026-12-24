@@ -13,6 +13,57 @@ use Illuminate\Support\Facades\Gate;
 
 class ScanController extends Controller
 {
+    public function organizationIndex(
+        Request $request,
+        string $organization
+    ): JsonResponse {
+        $model = Organization::query()
+            ->where('public_id', $organization)
+            ->whereHas('memberships', fn ($query) =>
+                $query->where('user_id', $request->user()->id)
+            )
+            ->firstOrFail();
+
+        $scans = Scan::query()
+            ->where('organization_id', $model->id)
+            ->with(['project:id,organization_id,name,public_id'])
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
+            ->paginate(25);
+
+        $statusCounts = Scan::query()
+            ->where('organization_id', $model->id)
+            ->selectRaw('status, COUNT(*) as aggregate')
+            ->groupBy('status')
+            ->pluck('aggregate', 'status');
+
+        return response()->json([
+            'summary' => [
+                'total' => $scans->total(),
+                'queued' => (int) ($statusCounts['queued'] ?? 0),
+                'processing' => (int) ($statusCounts['processing'] ?? 0),
+                'completed' => (int) ($statusCounts['completed'] ?? 0),
+                'failed' => (int) ($statusCounts['failed'] ?? 0),
+            ],
+            'data' => $scans->getCollection()->map(
+                fn (Scan $scan) => [
+                    'id' => $scan->public_id,
+                    'project_id' => $scan->project->public_id,
+                    'project_name' => $scan->project->name,
+                    'requested_url' => $scan->requested_url,
+                    'status' => $scan->status,
+                    'created_at' => $scan->created_at?->toIso8601String(),
+                ]
+            )->values(),
+            'meta' => [
+                'current_page' => $scans->currentPage(),
+                'last_page' => $scans->lastPage(),
+                'per_page' => $scans->perPage(),
+                'total' => $scans->total(),
+            ],
+        ])->header('Cache-Control', 'no-store');
+    }
+
     private function project(Request $request, string $organization, string $project)
     {
         $model = Organization::query()

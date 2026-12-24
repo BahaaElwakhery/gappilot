@@ -6,6 +6,7 @@ import {
   FormEvent,
   useCallback,
   useEffect,
+  useRef,
   useState,
 } from "react";
 
@@ -34,7 +35,14 @@ export function Workspace() {
   const [organizations, setOrganizations] = useState<Organization[]>([]);
   const [selectedId, setSelectedId] = useState("");
   const [projects, setProjects] = useState<Project[]>([]);
-  const [scans, setScans] = useState<Record<string, Scan[]>>({});
+  const [scans, setScans] = useState<Scan[]>([]);
+  const [scanPage, setScanPage] = useState(1);
+  const [scanLastPage, setScanLastPage] = useState(1);
+  const [scanTotal, setScanTotal] = useState(0);
+  const [queuedTotal, setQueuedTotal] = useState(0);
+
+  const organizationGeneration = useRef(0);
+  const selectedOrganizationRef = useRef("");
 
   const [view, setView] = useState<View>("overview");
   const [loading, setLoading] = useState(true);
@@ -69,24 +77,46 @@ export function Workspace() {
   );
 
   const loadProjects = useCallback(
-    async (organizationId: string) => {
+    async (organizationId: string, generation: number) => {
       const result = await apiRequest<ApiData<Project[]>>(
         `organizations/${organizationId}/projects`
       );
 
-      setProjects(result.data);
+      if (organizationGeneration.current === generation) {
+        setProjects(result.data);
+      }
+    },
+    []
+  );
 
-      const scanResults = await Promise.all(
-        result.data.map(async (project) => {
-          const response = await apiRequest<ApiData<Scan[]>>(
-            `organizations/${organizationId}/projects/${project.id}/scans`
-          );
+  const loadScans = useCallback(
+    async (
+      organizationId: string,
+      page = 1,
+      generation = organizationGeneration.current
+    ) => {
+      const response = await apiRequest<{
+        data: Scan[];
+        summary: {
+          total: number;
+          queued: number;
+        };
+        meta: {
+          current_page: number;
+          last_page: number;
+          total: number;
+        };
+      }>(`organizations/${organizationId}/scans?page=${page}`);
 
-          return [project.id, response.data] as const;
-        })
-      );
+      if (organizationGeneration.current !== generation) {
+        return;
+      }
 
-      setScans(Object.fromEntries(scanResults));
+      setScans(response.data);
+      setScanPage(response.meta.current_page);
+      setScanLastPage(response.meta.last_page);
+      setScanTotal(response.summary.total);
+      setQueuedTotal(response.summary.queued);
     },
     []
   );
@@ -113,8 +143,15 @@ export function Workspace() {
         const first = response.data[0];
 
         if (first) {
+          selectedOrganizationRef.current = first.id;
+          const generation = ++organizationGeneration.current;
+
           setSelectedId(first.id);
-          await loadProjects(first.id);
+
+          await Promise.all([
+            loadProjects(first.id, generation),
+            loadScans(first.id, 1, generation),
+          ]);
         }
       } catch (failure) {
         if (!cancelled) handleFailure(failure);
@@ -128,20 +165,29 @@ export function Workspace() {
     return () => {
       cancelled = true;
     };
-  }, [handleFailure, loadProjects]);
+  }, [handleFailure, loadProjects, loadScans]);
 
   async function changeOrganization(id: string) {
     if (!id || id === selectedId) return;
 
+    selectedOrganizationRef.current = id;
+    const generation = ++organizationGeneration.current;
+
     setSelectedId(id);
     setProjects([]);
-    setScans({});
+    setScans([]);
+    setScanPage(1);
+    setScanTotal(0);
+    setQueuedTotal(0);
     setError("");
     setMessage("");
     setLoading(true);
 
     try {
-      await loadProjects(id);
+      await Promise.all([
+        loadProjects(id, generation),
+        loadScans(id, 1, generation),
+      ]);
     } catch (failure) {
       handleFailure(failure);
     } finally {
@@ -173,9 +219,15 @@ export function Workspace() {
       };
 
       setOrganizations((current) => [...current, newOrganization]);
+      selectedOrganizationRef.current = newOrganization.id;
+      ++organizationGeneration.current;
+
       setSelectedId(newOrganization.id);
       setProjects([]);
-      setScans({});
+      setScans([]);
+      setScanPage(1);
+      setScanTotal(0);
+      setQueuedTotal(0);
       setOrganizationName("");
       setShowOrganizationForm(false);
       setMessage("Organisation created successfully.");
@@ -208,7 +260,10 @@ export function Workspace() {
         }
       );
 
-      await loadProjects(selectedId);
+      await loadProjects(
+        selectedId,
+        organizationGeneration.current
+      );
 
       setProjectName("");
       setWebsiteUrl("");
@@ -238,7 +293,11 @@ export function Workspace() {
         }
       );
 
-      await loadProjects(selectedId);
+      await loadScans(
+        selectedId,
+        1,
+        organizationGeneration.current
+      );
 
       setMessage(
         "Scan request recorded. Automated crawling is not yet enabled."
@@ -280,17 +339,10 @@ export function Workspace() {
     setMessage("");
   }
 
-  const allScans = projects.flatMap((project) =>
-    (scans[project.id] ?? []).map((scan) => ({
-      ...scan,
-      projectName: project.name,
-    }))
-  );
+  const allScans = scans;
 
-  const scanCount = allScans.length;
-  const queuedCount = allScans.filter(
-    (scan) => scan.status === "queued"
-  ).length;
+  const scanCount = scanTotal;
+  const queuedCount = queuedTotal;
 
   const navigation: Array<{ id: View; label: string; icon: string }> = [
     { id: "overview", label: "Overview", icon: "◫" },
@@ -617,7 +669,7 @@ export function Workspace() {
                       <tr>
                         <th>Website</th>
                         <th>URL</th>
-                        <th>Requests</th>
+                        <th>Analysis</th>
                         <th>Action</th>
                       </tr>
                     </thead>
@@ -631,7 +683,7 @@ export function Workspace() {
                           <td className="table-muted">
                             {project.website_url}
                           </td>
-                          <td>{scans[project.id]?.length ?? 0}</td>
+                          <td>Not yet available</td>
                           <td>
                             <button
                               type="button"
@@ -688,7 +740,7 @@ export function Workspace() {
                         {allScans.map((scan) => (
                           <tr key={scan.id}>
                             <td>
-                              <strong>{scan.projectName}</strong>
+                              <strong>{scan.project_name}</strong>
                             </td>
                             <td className="table-muted">
                               {scan.requested_url}
@@ -710,6 +762,31 @@ export function Workspace() {
                     action="View websites"
                     onAction={() => navigate("projects")}
                   />
+                )}
+                {scanLastPage > 1 && (
+                  <div className="pagination-controls">
+                    <button
+                      className="button button-outline"
+                      disabled={loading || scanPage <= 1}
+                      onClick={() =>
+                        void loadScans(selectedId, scanPage - 1).catch(handleFailure)
+                      }
+                    >
+                      Previous
+                    </button>
+                    <span>
+                      Page {scanPage} of {scanLastPage}
+                    </span>
+                    <button
+                      className="button button-outline"
+                      disabled={loading || scanPage >= scanLastPage}
+                      onClick={() =>
+                        void loadScans(selectedId, scanPage + 1).catch(handleFailure)
+                      }
+                    >
+                      Next
+                    </button>
+                  </div>
                 )}
               </section>
             </>

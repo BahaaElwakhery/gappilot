@@ -12,6 +12,7 @@ const allowed: Array<[RegExp, string[]]> = [
   [/^auth\/logout$/, ["POST"]],
   [/^auth\/me$/, ["GET"]],
   [/^organizations$/, ["GET", "POST"]],
+  [/^organizations\/[0-9a-f-]{36}\/scans$/, ["GET"]],
   [/^organizations\/[0-9a-f-]{36}$/, ["GET"]],
   [/^organizations\/[0-9a-f-]{36}\/projects$/, ["GET", "POST"]],
   [/^organizations\/[0-9a-f-]{36}\/projects\/[0-9a-f-]{36}$/, ["GET"]],
@@ -35,6 +36,19 @@ async function handler(request: NextRequest, context: Context) {
     );
   }
 
+  const contentLength = request.headers.get("content-length");
+
+  if (
+    contentLength &&
+    (!/^\\d+$/.test(contentLength) ||
+      Number(contentLength) > 65536)
+  ) {
+    return NextResponse.json(
+      { message: "Request body too large." },
+      { status: 413 }
+    );
+  }
+
   const upstream = process.env.GAPPILOT_LARAVEL_API_URL;
 
   if (!upstream) {
@@ -49,7 +63,17 @@ async function handler(request: NextRequest, context: Context) {
     upstream
   );
 
-  if (!["http:", "https:"].includes(target.protocol)) {
+  const configured = new URL(upstream);
+
+  if (
+    configured.protocol !== "http:" ||
+    !["127.0.0.1", "localhost", "::1"].includes(configured.hostname) ||
+    configured.username ||
+    configured.password ||
+    configured.pathname !== "/" ||
+    configured.search ||
+    configured.hash
+  ) {
     return NextResponse.json(
       { message: "Invalid API configuration." },
       { status: 503 }

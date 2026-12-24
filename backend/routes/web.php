@@ -37,6 +37,11 @@ Route::prefix('api/v1')->group(function () {
             'show',
         ])->whereUuid('organization');
 
+        Route::get('/organizations/{organization}/scans', [
+            \App\Http\Controllers\Api\V1\ScanController::class,
+            'organizationIndex',
+        ])->whereUuid('organization');
+
         Route::get('/organizations/{organization}/projects', [
             \App\Http\Controllers\Api\V1\ProjectController::class,
             'index',
