@@ -115,6 +115,37 @@ class ScanHistoryTest extends TestCase
             ->assertJsonPath('meta.current_page', 2);
     }
 
+    public function test_scan_summary_counts_all_pages(): void
+    {
+        $owner = User::factory()->create();
+
+        [$organization, $project] = $this->createScan(
+            $owner,
+            'Summary Organisation',
+            'summary-example.com'
+        );
+
+        for ($i = 0; $i < 30; $i++) {
+            $scan = new Scan();
+            $scan->requested_url = $project->website_url;
+            $scan->organization()->associate($organization);
+            $scan->project()->associate($project);
+            $scan->requestedBy()->associate($owner);
+            $scan->status = Scan::QUEUED;
+            $scan->save();
+        }
+
+        $this->actingAs($owner)
+            ->getJson(
+                '/api/v1/organizations/'.$organization->public_id.'/scans'
+            )
+            ->assertOk()
+            ->assertJsonCount(25, 'data')
+            ->assertJsonPath('summary.total', 31)
+            ->assertJsonPath('summary.queued', 31)
+            ->assertJsonPath('summary.completed', 0);
+    }
+
     public function test_anonymous_user_cannot_read_scan_history(): void
     {
         $this->getJson(

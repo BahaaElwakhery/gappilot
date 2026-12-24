@@ -36,17 +36,33 @@ async function handler(request: NextRequest, context: Context) {
     );
   }
 
+  const MAX_BODY_BYTES = 65536;
+
   const contentLength = request.headers.get("content-length");
 
   if (
     contentLength &&
-    (!/^\\d+$/.test(contentLength) ||
-      Number(contentLength) > 65536)
+    (!/^\d+$/.test(contentLength) ||
+      Number(contentLength) > MAX_BODY_BYTES)
   ) {
     return NextResponse.json(
       { message: "Request body too large." },
       { status: 413 }
     );
+  }
+
+  if (
+    request.method !== "GET" &&
+    request.method !== "HEAD"
+  ) {
+    const body = await request.arrayBuffer();
+
+    if (body.byteLength > MAX_BODY_BYTES) {
+      return NextResponse.json(
+        { message: "Request body too large." },
+        { status: 413 }
+      );
+    }
   }
 
   const upstream = process.env.GAPPILOT_LARAVEL_API_URL;
