@@ -10,6 +10,13 @@ const allowed: Array<[RegExp, string[]]> = [
   [/^auth\/register$/, ["POST"]],
   [/^auth\/login$/, ["POST"]],
   [/^auth\/logout$/, ["POST"]],
+
+  [/^auth\/forgot-password$/, ["POST"]],
+  [/^auth\/reset-password$/, ["POST"]],
+  [/^auth\/verification-status$/, ["GET"]],
+  [/^auth\/resend-verification$/, ["POST"]],
+  [/^auth\/verify-email\/[0-9]+\/[0-9a-f]{40}$/, ["POST"]],
+
   [/^auth\/me$/, ["GET"]],
   [/^organizations$/, ["GET", "POST"]],
   [/^organizations\/[0-9a-f-]{36}\/scans$/, ["GET"]],

@@ -53,7 +53,8 @@ class ScanHistoryTest extends TestCase
             'second-example.com'
         );
 
-        $this->actingAs($owner)
+        $this->withSession(['gappilot_session_version' => 1])
+            ->actingAs($owner)
             ->getJson('/api/v1/organizations/'.$first->public_id.'/scans')
             ->assertOk()
             ->assertJsonCount(1, 'data')
@@ -75,7 +76,8 @@ class ScanHistoryTest extends TestCase
             'private-example.com'
         );
 
-        $this->actingAs($outsider)
+        $this->withSession(['gappilot_session_version' => 1])
+            ->actingAs($outsider)
             ->getJson('/api/v1/organizations/'.$organization->public_id.'/scans')
             ->assertNotFound();
     }
@@ -102,7 +104,8 @@ class ScanHistoryTest extends TestCase
 
         $url = '/api/v1/organizations/'.$organization->public_id.'/scans';
 
-        $this->actingAs($owner)
+        $this->withSession(['gappilot_session_version' => 1])
+            ->actingAs($owner)
             ->getJson($url)
             ->assertOk()
             ->assertJsonCount(25, 'data')
@@ -135,7 +138,8 @@ class ScanHistoryTest extends TestCase
             $scan->save();
         }
 
-        $this->actingAs($owner)
+        $this->withSession(['gappilot_session_version' => 1])
+            ->actingAs($owner)
             ->getJson(
                 '/api/v1/organizations/'.$organization->public_id.'/scans'
             )

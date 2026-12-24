@@ -168,6 +168,28 @@ export function AuthForm({ mode }: Props) {
               )}
             </label>
 
+            {!registering && (
+              <div style={{ textAlign: "right" }}>
+                <Link
+                  href="/forgot-password"
+                  className="text-action"
+                >
+                  Forgot password?
+                </Link>
+              </div>
+            )}
+
+            {!registering && (
+              <div style={{ textAlign: "right" }}>
+                <Link
+                  href="/forgot-password"
+                  className="text-action"
+                >
+                  Forgot password?
+                </Link>
+              </div>
+            )}
+
             {registering && (
               <label className="field">
                 <span>Confirm password</span>

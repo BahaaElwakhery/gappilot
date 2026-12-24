@@ -16,6 +16,21 @@ Route::prefix('api/v1')->group(function () {
     Route::get('/auth/csrf', [AuthController::class, 'csrf'])
         ->middleware('throttle:30,1');
 
+    Route::post('/auth/forgot-password', [
+        \App\Http\Controllers\Api\V1\AccountSecurityController::class,
+        'forgotPassword',
+    ])->middleware('throttle:5,1');
+
+    Route::post('/auth/reset-password', [
+        \App\Http\Controllers\Api\V1\AccountSecurityController::class,
+        'resetPassword',
+    ])->middleware('throttle:5,1');
+
+    Route::post('/auth/verify-email/{id}/{hash}', [
+        \App\Http\Controllers\Api\V1\AccountSecurityController::class,
+        'verifyEmail',
+    ])->middleware('throttle:6,1')->name('verification.verify');
+
     Route::middleware('guest:web')->group(function () {
         Route::post('/auth/register', [AuthController::class, 'register'])
             ->middleware('throttle:5,1');
@@ -24,7 +39,21 @@ Route::prefix('api/v1')->group(function () {
             ->middleware('throttle:5,1');
     });
 
-    Route::middleware('auth:web')->group(function () {
+    Route::middleware([
+        'auth:web',
+        \App\Http\Middleware\EnforceSessionVersion::class,
+    ])->group(function () {
+        Route::get('/auth/verification-status', [
+            \App\Http\Controllers\Api\V1\AccountSecurityController::class,
+            'verificationStatus',
+        ]);
+
+        Route::post('/auth/resend-verification', [
+            \App\Http\Controllers\Api\V1\AccountSecurityController::class,
+            'resendVerification',
+        ])->middleware('throttle:3,1');
+
+
         Route::get('/auth/me', [AuthController::class, 'me']);
         Route::post('/auth/logout', [AuthController::class, 'logout']);
 

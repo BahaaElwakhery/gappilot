@@ -99,7 +99,8 @@ class AuthenticationTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $this->actingAs($user)
+        $this->withSession(['gappilot_session_version' => 1])
+            ->actingAs($user)
             ->getJson('/api/v1/auth/me')
             ->assertOk()
             ->assertJsonPath('user.id', $user->id);
@@ -109,7 +110,8 @@ class AuthenticationTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $this->actingAs($user)
+        $this->withSession(['gappilot_session_version' => 1])
+            ->actingAs($user)
             ->postJson('/api/v1/organizations', [
                 'name' => 'Second Company',
             ])
@@ -134,7 +136,8 @@ class AuthenticationTest extends TestCase
         $organization = app(\App\Services\Organizations\CreateOrganization::class)
             ->handle($owner, 'Private Company');
 
-        $this->actingAs($outsider)
+        $this->withSession(['gappilot_session_version' => 1])
+            ->actingAs($outsider)
             ->getJson('/api/v1/organizations/'.$organization->public_id)
             ->assertNotFound();
     }
@@ -143,7 +146,8 @@ class AuthenticationTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $this->actingAs($user)
+        $this->withSession(['gappilot_session_version' => 1])
+            ->actingAs($user)
             ->postJson('/api/v1/auth/logout')
             ->assertOk();
 

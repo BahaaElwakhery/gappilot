@@ -22,7 +22,8 @@ class ProjectAccessTest extends TestCase
         $owner = User::factory()->create();
         $organization = $this->organization($owner);
 
-        $this->actingAs($owner)
+        $this->withSession(['gappilot_session_version' => 1])
+            ->actingAs($owner)
             ->postJson('/api/v1/organizations/'.$organization->public_id.'/projects', [
                 'name' => 'Example Website',
                 'website_url' => 'https://example.com',
@@ -47,7 +48,8 @@ class ProjectAccessTest extends TestCase
         $membership->role = 'member';
         $membership->save();
 
-        $this->actingAs($member)
+        $this->withSession(['gappilot_session_version' => 1])
+            ->actingAs($member)
             ->postJson('/api/v1/organizations/'.$organization->public_id.'/projects', [
                 'name' => 'Example Website',
                 'website_url' => 'https://example.com',
@@ -62,7 +64,8 @@ class ProjectAccessTest extends TestCase
 
         $endpoint = '/api/v1/organizations/'.$organization->public_id.'/projects';
 
-        $this->actingAs($owner)
+        $this->withSession(['gappilot_session_version' => 1])
+            ->actingAs($owner)
             ->postJson($endpoint, [
                 'name' => 'First',
                 'website_url' => 'https://example.com',
@@ -80,7 +83,8 @@ class ProjectAccessTest extends TestCase
         $outsider = User::factory()->create();
         $organization = $this->organization($owner);
 
-        $this->actingAs($outsider)
+        $this->withSession(['gappilot_session_version' => 1])
+            ->actingAs($outsider)
             ->getJson('/api/v1/organizations/'.$organization->public_id.'/projects')
             ->assertNotFound();
     }
@@ -99,7 +103,8 @@ class ProjectAccessTest extends TestCase
             'ftp://example.com',
             'https://user:pass@example.com',
         ] as $url) {
-            $this->actingAs($owner)
+            $this->withSession(['gappilot_session_version' => 1])
+            ->actingAs($owner)
                 ->postJson($endpoint, [
                     'name' => 'Invalid Website',
                     'website_url' => $url,

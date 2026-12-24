@@ -38,7 +38,8 @@ class ScanIntakeTest extends TestCase
         $endpoint = '/api/v1/organizations/'.$organization->public_id
             .'/projects/'.$project->public_id.'/scans';
 
-        $this->actingAs($member)
+        $this->withSession(['gappilot_session_version' => 1])
+            ->actingAs($member)
             ->postJson($endpoint)
             ->assertCreated()
             ->assertJsonPath('data.status', 'queued');
@@ -69,7 +70,8 @@ class ScanIntakeTest extends TestCase
         $endpoint = '/api/v1/organizations/'.$organization->public_id
             .'/projects/'.$project->public_id.'/scans';
 
-        $this->actingAs($owner)
+        $this->withSession(['gappilot_session_version' => 1])
+            ->actingAs($owner)
             ->postJson($endpoint, [
                 'requested_url' => 'https://another-example.com',
             ])

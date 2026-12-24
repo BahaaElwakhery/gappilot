@@ -46,6 +46,10 @@ class AuthController extends Controller
 
         Auth::login($user);
         $request->session()->regenerate();
+        $request->session()->put(
+            'gappilot_session_version',
+            (int) $request->user()->session_version
+        );
 
         return response()->json([
             'user' => $user,
@@ -66,6 +70,10 @@ class AuthController extends Controller
         }
 
         $request->session()->regenerate();
+        $request->session()->put(
+            'gappilot_session_version',
+            (int) $request->user()->session_version
+        );
 
         return response()->json([
             'user' => $request->user(),
