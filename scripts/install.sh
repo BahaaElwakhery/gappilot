@@ -2,33 +2,61 @@
 set -Eeuo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ENV_FILE="$ROOT/backend/.env"
 
-bash "$ROOT/scripts/doctor.sh"
+echo "GapPilot installer"
+echo
 
-if [ -e "$ROOT/backend/.env" ]; then
-    echo "Existing backend/.env detected."
-    echo "Installation stopped to protect existing configuration."
+if [ -e "$ENV_FILE" ] || [ -L "$ENV_FILE" ]; then
+    echo "STOP: Existing backend/.env detected."
+    echo "Your configuration has not been modified."
     exit 1
 fi
 
+bash "$ROOT/scripts/doctor.sh"
+
+echo
+echo "Installing Laravel dependencies..."
 composer install \
     --working-dir="$ROOT/backend" \
     --no-interaction \
-    --prefer-dist
+    --prefer-dist \
+    --no-progress
 
+echo
+echo "Installing frontend dependencies..."
 npm ci --prefix "$ROOT/frontend"
 
-cp "$ROOT/backend/.env.example" "$ROOT/backend/.env"
+echo
+echo "Preparing Laravel environment..."
+
+cp "$ROOT/backend/.env.example" "$ENV_FILE"
+chmod 600 "$ENV_FILE"
+
+cleanup_on_failure() {
+    local result=$?
+
+    if [ "$result" -ne 0 ]; then
+        echo "Installation failed during environment setup."
+        echo "Removing the newly created .env file."
+        rm -f -- "$ENV_FILE"
+    fi
+}
+
+trap cleanup_on_failure EXIT
 
 (
     cd "$ROOT/backend"
-    php artisan key:generate
+    php artisan key:generate --no-interaction
 )
 
+trap - EXIT
+
 echo
-echo "Dependencies installed."
-echo "Configure backend/.env and create your database."
-echo "Then run migrations manually:"
+echo "Installation completed."
+echo "Configure your database in backend/.env."
+echo "Create the database and grant permissions."
+echo "Then review and run migrations manually:"
 echo "  cd backend && php artisan migrate"
 echo
-echo "No migrations or system changes were performed."
+echo "No database migrations or system configuration changes performed."
