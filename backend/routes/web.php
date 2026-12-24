@@ -54,6 +54,22 @@ Route::prefix('api/v1')->group(function () {
         ])->middleware('throttle:3,1');
 
 
+        Route::prefix('admin')
+            ->middleware(
+                \App\Http\Middleware\RequirePlatformAdministrator::class
+            )
+            ->group(function () {
+                Route::get('/email-settings', [
+                    \App\Http\Controllers\Api\V1\Admin\EmailSettingsController::class,
+                    'show',
+                ]);
+
+                Route::put('/email-settings', [
+                    \App\Http\Controllers\Api\V1\Admin\EmailSettingsController::class,
+                    'update',
+                ])->middleware('throttle:10,1');
+            });
+
         Route::get('/auth/me', [AuthController::class, 'me']);
         Route::post('/auth/logout', [AuthController::class, 'logout']);
 
