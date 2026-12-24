@@ -172,4 +172,53 @@ class EmailSettingsServiceTest extends TestCase
         ];
     }
 
+    public function test_safe_configuration_is_null_before_initial_setup(): void
+    {
+        $this->assertNull(
+            app(EmailSettingsService::class)->safeConfiguration()
+        );
+    }
+
+    public function test_provider_update_clears_previous_test_status(): void
+    {
+        $service = app(EmailSettingsService::class);
+
+        $setting = $service->save($this->smtpSettings());
+
+        $setting->last_test_status = 'success';
+        $setting->last_tested_at = now();
+        $setting->save();
+
+        $updated = $this->smtpSettings();
+        unset($updated['username'], $updated['password']);
+
+        $result = $service->save($updated);
+
+        $this->assertNull($result->last_test_status);
+        $this->assertNull($result->last_tested_at);
+        $this->assertFalse($result->enabled);
+    }
+
+    public function test_saved_credentials_are_not_in_safe_configuration_json(): void
+    {
+        $service = app(EmailSettingsService::class);
+
+        $service->save($this->smtpSettings());
+
+        $json = json_encode(
+            $service->safeConfiguration(),
+            JSON_THROW_ON_ERROR
+        );
+
+        $this->assertStringNotContainsString(
+            'test-secret',
+            $json
+        );
+
+        $this->assertStringNotContainsString(
+            'test-user',
+            $json
+        );
+    }
+
 }

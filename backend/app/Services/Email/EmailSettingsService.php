@@ -101,6 +101,27 @@ final class EmailSettingsService
         });
     }
 
+    public function saveAudited(
+        array $input,
+        \App\Models\User $actor
+    ): PlatformEmailSetting {
+        return DB::transaction(function () use ($input, $actor) {
+            $setting = $this->save($input);
+
+            \App\Models\PlatformAdminAuditLog::query()->create([
+                'actor_user_id' => $actor->id,
+                'action' => 'platform.email_settings.updated',
+                'resource' => 'platform_email_settings',
+                'metadata' => [
+                    'provider' => $setting->provider,
+                    'enabled' => false,
+                ],
+            ]);
+
+            return $setting;
+        });
+    }
+
     public function safeConfiguration(): ?array
     {
         $setting = PlatformEmailSetting::query()->find(1);

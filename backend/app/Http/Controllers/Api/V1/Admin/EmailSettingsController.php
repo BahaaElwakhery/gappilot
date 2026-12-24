@@ -26,21 +26,12 @@ class EmailSettingsController extends Controller
         Request $request,
         EmailSettingsService $service
     ): JsonResponse {
-        $settings = DB::transaction(function () use ($request, $service) {
-            $setting = $service->save($request->all());
+        $service->saveAudited(
+            $request->all(),
+            $request->user('web')
+        );
 
-            PlatformAdminAuditLog::query()->create([
-                'actor_user_id' => $request->user('web')->id,
-                'action' => 'platform.email_settings.updated',
-                'resource' => 'platform_email_settings',
-                'metadata' => [
-                    'provider' => $setting->provider,
-                    'enabled' => false,
-                ],
-            ]);
-
-            return $service->safeConfiguration();
-        });
+        $settings = $service->safeConfiguration();
 
         return response()->json([
             'settings' => $settings,
