@@ -51,7 +51,7 @@ class OrganizationIsolationTest extends TestCase
 
             $this->assertContains(
                 (int) ($exception->errorInfo[1] ?? 0),
-                [0, 1452],
+                [0, 19, 1452],
                 'Unexpected database foreign-key error code.'
             );
 

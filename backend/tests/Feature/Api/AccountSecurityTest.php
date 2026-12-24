@@ -8,8 +8,8 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\URL;
-use Illuminate\Auth\Notifications\ResetPassword;
-use Illuminate\Auth\Notifications\VerifyEmail;
+use App\Notifications\QueuedResetPassword;
+use App\Notifications\QueuedVerifyEmail;
 use Tests\TestCase;
 
 class AccountSecurityTest extends TestCase
@@ -97,7 +97,7 @@ class AccountSecurityTest extends TestCase
             $unknown->json('message')
         );
 
-        Notification::assertSentTo($user, ResetPassword::class);
+        Notification::assertSentTo($user, QueuedResetPassword::class);
     }
 
     public function test_password_reset_revokes_existing_sessions(): void
@@ -251,6 +251,6 @@ class AccountSecurityTest extends TestCase
             ->postJson('/api/v1/auth/resend-verification')
             ->assertOk();
 
-        Notification::assertSentTo($user, VerifyEmail::class);
+        Notification::assertSentTo($user, QueuedVerifyEmail::class);
     }
 }

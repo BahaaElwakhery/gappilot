@@ -44,6 +44,12 @@ class AuthController extends Controller
             return $user;
         });
 
+        // The user and organisation transaction has committed.
+        // Dispatch verification only after successful persistence.
+        if (! $user->hasVerifiedEmail()) {
+            $user->sendEmailVerificationNotification();
+        }
+
         Auth::login($user);
         $request->session()->regenerate();
         $request->session()->put(
