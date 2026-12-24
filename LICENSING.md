@@ -1,45 +1,36 @@
 # GapPilot — Licensing
 
 Copyright © 2026 Bahaa Elwakhery.
-All rights reserved.
 
 GapPilot is independently owned and maintained by Bahaa Elwakhery.
 
-## Intended licensing model
+## Licensing model
 
-GapPilot is being prepared for public source availability under
-a non-commercial software licence.
+GapPilot is source-available under the
+[GapPilot Non-Commercial Source Licence](LICENSE).
 
-The intended licence will permit specified personal, educational
-and non-commercial research uses while reserving commercial
-exploitation rights to the copyright owner.
+The licence permits personal learning, educational use,
+non-commercial research and private experimentation.
 
-## Commercial licensing
+Users may download, install and modify GapPilot for these
+purposes, subject to the licence conditions.
 
-Commercial use requires prior written authorisation from
-the copyright owner.
+## Commercial restrictions
 
-Examples of intended restricted activities include:
+Commercial use requires prior written authorisation.
 
-- Selling or sublicensing GapPilot.
-- Offering GapPilot as a paid hosted service.
+Restricted activities include:
+
+- Using GapPilot in a business or professional service.
+- Selling or sublicensing the software.
+- Offering GapPilot as a hosted SaaS.
 - Incorporating GapPilot into commercial software.
-- Commercial redistribution or resale.
-- Providing GapPilot as part of paid services.
+- Redistributing original or modified versions.
 
-## Current legal status
+## Open-source classification
 
-Formal non-commercial licence terms have not yet been issued.
+GapPilot is source-available, not OSI-approved open source.
 
-Until an explicit licence is published, this notice does not
-grant permission to copy, modify, redistribute or commercially
-exploit the software.
+## Third-party dependencies
 
-All rights not expressly granted remain reserved.
-
-## Third-party components
-
-Third-party dependencies retain their respective licences.
-
-Their inclusion does not transfer ownership of those components
-to the GapPilot copyright holder.
+Third-party components retain their respective licences.

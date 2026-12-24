@@ -42,10 +42,15 @@ See [Installation Guide](docs/installation.md).
 
 ## Licensing
 
-GapPilot is a source-available project intended for non-commercial use.
+GapPilot is source-available under the
+[GapPilot Non-Commercial Source Licence](LICENSE).
 
-Formal licence terms are pending.
+Personal, educational and non-commercial research use is
+permitted under the licence terms.
 
-Until an explicit licence is published, all rights are reserved. Public visibility does not grant permission to use, modify, redistribute or commercially exploit the software.
+Commercial use, commercial hosting and redistribution require
+prior written authorisation from the copyright holder.
+
+GapPilot is not OSI-approved open-source software.
 
 Copyright © 2026 Bahaa Elwakhery.
