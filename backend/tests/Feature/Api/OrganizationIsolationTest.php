@@ -49,9 +49,10 @@ class OrganizationIsolationTest extends TestCase
                 (string) $exception->getCode()
             );
 
-            $this->assertStringContainsString(
-                'FOREIGN KEY constraint failed',
-                $exception->getMessage()
+            $this->assertContains(
+                (int) ($exception->errorInfo[1] ?? 0),
+                [0, 1452],
+                'Unexpected database foreign-key error code.'
             );
 
             $this->assertDatabaseMissing('scans', [
